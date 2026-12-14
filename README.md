@@ -1,85 +1,60 @@
 # AI-Powered Supply Chain Control Tower
 
+An interactive supply chain analytics and delivery risk prediction platform built using Python, SQL, Machine Learning, and Streamlit.
+
 ## Project Overview
 
-The AI-Powered Supply Chain Control Tower is an interactive analytics and machine learning project designed to monitor supply chain performance, analyze business operations, and predict potential delivery risks.
+The AI-Powered Supply Chain Control Tower analyzes historical supply chain data to provide insights into sales performance, shipping operations, customer segments, and delivery risk.
 
-The project combines data analytics, SQL, interactive visualization, and machine learning to support data-driven supply chain decisions.
+It combines exploratory data analysis, SQL analytics, machine learning, and interactive visualizations to support data-driven supply chain decisions.
 
+## Dashboard Preview
+
+![Supply Chain Dashboard](screenshots/supply_chain_dashboard.png)
 ## Business Problem
 
-Supply chain teams need visibility into sales performance, profitability, shipping operations, and delivery risks. This project uses historical supply chain data to explore these areas and estimate the likelihood of delivery risk based on order-planning information.
+Supply chain teams need better visibility into operational performance and potential delivery risks. This project explores historical supply chain data and builds a machine learning model to estimate delivery risk using order-planning information.
 
-## Technologies Used
+## Key Features
 
-- Python
-- Pandas and NumPy
-- SQL and SQLite
-- Scikit-learn
-- Random Forest Classifier
-- Streamlit
-- Plotly
-- Matplotlib and Seaborn
+- Supply chain sales and profit analysis
+- Market, product, and customer segment insights
+- Shipping mode and order status analysis
+- Interactive Streamlit dashboard
+- Machine learning-based delivery risk prediction
+- Feature importance analysis
+- Interactive filters and visualizations
 
-## Dataset
+## Technology Stack
 
-**DataCo Global Supply Chain Dataset**
+- **Programming:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Database:** SQLite, SQL
+- **Machine Learning:** Scikit-learn, Random Forest
+- **Visualization:** Plotly, Matplotlib, Seaborn
+- **Dashboard:** Streamlit
+- **Version Control:** Git, GitHub
 
-The dataset contains approximately 180,519 records and includes information about customers, products, markets, orders, sales, shipping methods, and delivery performance.
+## Machine Learning Model
 
-## Project Features
+A Random Forest classification model estimates delivery-risk probability based on order-planning information.
 
-### 1. Data Cleaning and Preparation
-- Inspected dataset structure and data quality.
-- Handled missing values.
-- Removed unnecessary columns.
-- Prepared data for analysis and modeling.
+**Model evaluation results:**
 
-### 2. Exploratory Data Analysis
-- Monthly sales trends.
-- Sales and profitability by market.
-- Customer segment analysis.
-- Product performance.
-- Order status distribution.
-- Shipping mode analysis.
-
-### 3. SQL Analysis
-- Sales and profit by market.
-- Sales by product category.
-- Order status distribution.
-- Shipping mode performance.
-- Customer segment analysis.
-- Top-performing products.
-
-### 4. Interactive Supply Chain Dashboard
-- Market and shipping mode filters.
-- Supply chain performance KPIs.
-- Monthly sales trend.
-- Shipping performance comparisons.
-- Delivery risk analysis.
-
-### 5. AI-Powered Delivery Risk Prediction
-- Trained a Random Forest classification model.
-- Evaluated model performance.
-- Analyzed important prediction features.
-- Built an interactive prediction interface using Streamlit.
-
-## Model Performance
-
-| Metric | Result |
+| Metric | Score |
 |---|---:|
 | Accuracy | 69.60% |
 | Precision | 84.07% |
 | Recall | 54.99% |
 | F1 Score | 66.49% |
-| ROC-AUC | 73.23% |
+| ROC AUC | 73.23% |
 
-These are the current model evaluation results. Performance should be interpreted in the context of the dataset and the selected prediction features.
+These results are from the current model evaluation. Predictions are estimates, not guarantees of actual delivery outcomes.
 
 ## Project Structure
 
 ```text
-AI_Supply_Chain_Control_Tower/
+AI-Supply-Chain-Control-Tower/
 │
 ├── app/
 │   └── streamlit_app.py
@@ -94,33 +69,65 @@ AI_Supply_Chain_Control_Tower/
 ├── reports/
 │   ├── delivery_risk_predictions.csv
 │   ├── feature_importance.csv
-│   └── visualizations
+│   └── analysis charts
 │
 ├── sql/
-│   └── supply_chain.db
-│
 ├── src/
 │   └── 06_delivery_risk_prediction.py
 │
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ## How to Run the Project
 
-1. Clone or download the repository.
-2. Create and activate a Python virtual environment.
-3. Install the required dependencies.
-4. Run the Streamlit application.
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Katragaddalikitha85/AI-Supply-Chain-Control-Tower.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd AI-Supply-Chain-Control-Tower
+```
+
+3. Create and activate a virtual environment:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+4. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+5. Run the Streamlit dashboard:
+
+```bash
 streamlit run app/streamlit_app.py
 ```
 
-## Project Objective
+**Note:** The raw and processed datasets and trained model are excluded from GitHub. You will need to provide the required data and model files locally before running the complete application.
 
-The objective is to demonstrate how data analytics and machine learning can be applied to supply chain operations to improve visibility, understand delivery risks, and support operational decision-making.
+## Dataset
 
----
+DataCo Global Supply Chain Dataset.
 
-**Developed as a Supply Chain Analytics and AI portfolio project.**
+## Future Enhancements
+
+- Real-time supply chain data integration
+- Advanced delivery forecasting
+- Inventory optimization
+- AI-generated operational recommendations
+- Cloud deployment and monitoring
+
+## Author
+
+Katragadda Likhitha
+
+[GitHub Profile](https://github.com/Katragaddalikitha85)
