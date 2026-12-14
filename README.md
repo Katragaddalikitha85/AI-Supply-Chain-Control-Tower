@@ -10,8 +10,7 @@ It combines exploratory data analysis, SQL analytics, machine learning, and inte
 
 ## Dashboard Preview
 
-![Supply Chain Dashboard](screenshots/supply_chain_dashboard.png)
-## Business Problem
+![Supply Chain Dashboard](Screenshots/supply_chain_dashboard.png)
 
 Supply chain teams need better visibility into operational performance and potential delivery risks. This project explores historical supply chain data and builds a machine learning model to estimate delivery risk using order-planning information.
 
