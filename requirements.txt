@@ -1,0 +1,14 @@
+
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+sqlalchemy
+jupyter
+streamlit
+plotly
+python-dotenv
+openai
+joblib

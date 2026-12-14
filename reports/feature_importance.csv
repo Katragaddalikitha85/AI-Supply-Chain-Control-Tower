@@ -1,0 +1,39 @@
+Feature,Importance
+numerical__Days for shipment (scheduled),0.31647333400033595
+categorical__Shipping Mode_Standard Class,0.2546605652851282
+categorical__Shipping Mode_First Class,0.17999844172463905
+numerical__Order Item Product Price,0.08770126164209892
+categorical__Shipping Mode_Second Class,0.07857211906131545
+categorical__Shipping Mode_Same Day,0.03485861067414348
+numerical__Order Item Quantity,0.02348676546142067
+categorical__Customer Segment_Consumer,0.0031092781005334067
+categorical__Customer Segment_Corporate,0.002892805014611838
+categorical__Customer Segment_Home Office,0.0027988644074011396
+categorical__Order Region_Southern Europe,0.0008300998499583569
+categorical__Order Region_Canada,0.0007421253412197226
+categorical__Order Region_South America,0.0007259962939764761
+categorical__Order Region_Western Europe,0.000714531064057808
+categorical__Order Region_Oceania,0.000710295502936771
+categorical__Order Region_US Center ,0.0007022751621451515
+categorical__Order Region_Central Africa,0.0006206521457510719
+categorical__Order Region_East of USA,0.0006128034898383497
+categorical__Order Region_West of USA ,0.000604400980220826
+categorical__Order Region_South of  USA ,0.0005894279830986984
+categorical__Order Region_Caribbean,0.0005853394957355295
+categorical__Order Region_West Asia,0.0005781100835761423
+categorical__Order Region_Northern Europe,0.0005517651716429436
+categorical__Order Region_Southeast Asia,0.0005372351145131444
+categorical__Order Region_Eastern Asia,0.0005092788441152564
+categorical__Order Region_Central Asia,0.0005067316980030449
+categorical__Order Region_North Africa,0.0005059751210888927
+categorical__Order Region_South Asia,0.0005027007228936789
+categorical__Order Region_West Africa,0.0005024863937597289
+categorical__Order Region_Central America,0.0004967763504043207
+categorical__Order Region_Eastern Europe,0.0004911493230556097
+categorical__Order Region_Southern Africa,0.0004792282054529258
+categorical__Market_Europe,0.00043628287825818706
+categorical__Market_USCA,0.0004206823223510822
+categorical__Market_LATAM,0.00039915592877038606
+categorical__Market_Pacific Asia,0.00038748328359847016
+categorical__Order Region_East Africa,0.00038724923900783397
+categorical__Market_Africa,0.0003177166389414189

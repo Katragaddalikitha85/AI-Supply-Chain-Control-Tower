@@ -1,0 +1,21 @@
+Customer Segment,Market,Order Region,Shipping Mode,Order Item Quantity,Order Item Product Price,Days for shipment (scheduled),Actual_Risk,Predicted_Risk,Risk_Probability
+Corporate,USCA,West of USA ,Standard Class,1,199.9900055,4,0,0,0.35315206666968957
+Consumer,LATAM,Central America,Standard Class,1,299.980011,4,0,0,0.3505615632221318
+Consumer,Europe,Northern Europe,Standard Class,2,59.99000168,4,0,0,0.30838964159490995
+Consumer,USCA,East of USA,Same Day,1,399.980011,0,0,0,0.3991766664649617
+Consumer,Europe,Western Europe,Same Day,4,49.97999954,0,1,0,0.3744351029869538
+Consumer,LATAM,Caribbean,Standard Class,1,299.980011,4,0,0,0.3175160672363711
+Home Office,USCA,South of  USA ,First Class,1,399.980011,1,1,1,0.9046804698197163
+Consumer,LATAM,Caribbean,Standard Class,1,199.9900055,4,0,0,0.3341934077029232
+Consumer,Pacific Asia,West Asia,First Class,1,399.980011,1,1,1,0.9382166851184178
+Consumer,Pacific Asia,Eastern Asia,Second Class,1,129.9900055,2,1,1,0.7363496144809015
+Home Office,Pacific Asia,South Asia,Standard Class,4,50.0,4,0,0,0.32420722863653045
+Consumer,Europe,Southern Europe,Second Class,1,399.980011,2,1,1,0.7433789817647842
+Consumer,Africa,West Africa,Standard Class,1,399.980011,4,0,0,0.3410723891540646
+Consumer,USCA,East of USA,Same Day,5,59.99000168,0,0,0,0.4509341554013696
+Corporate,LATAM,Central America,Standard Class,3,31.98999977,4,1,0,0.2993529825934887
+Consumer,USCA,West of USA ,Standard Class,1,129.9900055,4,0,0,0.3126299490319664
+Consumer,Europe,Southern Europe,Standard Class,1,399.980011,4,1,0,0.3463171437065848
+Consumer,Europe,Western Europe,Standard Class,3,49.97999954,4,1,0,0.35168176522058575
+Corporate,USCA,West of USA ,First Class,1,129.9900055,1,1,1,0.9559013634521045
+Corporate,Europe,Southern Europe,Standard Class,1,39.99000168,4,1,0,0.35635936877645225
