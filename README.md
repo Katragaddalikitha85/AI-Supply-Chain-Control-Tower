@@ -23,6 +23,10 @@ It is designed to help explore questions such as:
 
 The project uses the **DataCo Global Supply Chain Dataset**. The analysis is based on historical records and should not be interpreted as a live connection to a logistics operation.
 
+## Live Demo
+
+[Open the AI-Powered Supply Chain Control Tower](https://ai-supply-chain-control-tower.streamlit.app/)
+
 ## Key Features
 
 ### Interactive supply chain dashboard
