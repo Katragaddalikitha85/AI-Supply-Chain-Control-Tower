@@ -6,9 +6,9 @@ xgboost
 matplotlib
 seaborn
 sqlalchemy
-jupyter
 streamlit
 plotly
 python-dotenv
-openai
 joblib
+ollama
+huggingface_hub
