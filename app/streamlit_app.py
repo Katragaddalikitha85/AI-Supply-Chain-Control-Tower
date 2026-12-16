@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.express as px
 import joblib
 import ollama
+from huggingface_hub import hf_hub_download
 from pathlib import Path
 
 
@@ -19,13 +20,19 @@ st.set_page_config(
 )
 
 # --------------------------------------------------
-# 2. LOAD DATASET
-# --------------------------------------------------
+# # LOAD DATASET
 
 @st.cache_data
 def load_data():
-    return pd.read_csv("data/processed/cleaned_supply_chain.csv")
+    from huggingface_hub import hf_hub_download
 
+    dataset_path = hf_hub_download(
+        repo_id="LikhithaK85/supply-chain-data",
+        filename="cleaned_supply_chain.csv",
+        repo_type="dataset"
+    )
+
+    return pd.read_csv(dataset_path)
 df = load_data()
 
 # --------------------------------------------------
@@ -840,21 +847,21 @@ else:
 MODEL_PATH = Path("models/delivery_risk_model.pkl")
 
 @st.cache_resource
-def load_delivery_risk_model(model_path):
+def load_delivery_risk_model():
+    model_path = hf_hub_download(
+        repo_id="LikhithaK85/supply-chain-data",
+        filename="delivery_risk_model.pkl",
+        repo_type="dataset"
+    )
     return joblib.load(model_path)
 
-if not MODEL_PATH.exists():
-    st.warning(
-        "The trained model was not found at "
-        "`models/delivery_risk_model.pkl`. Run "
-        "`python src/06_delivery_risk_prediction.py` from the project root "
-        "to train and save it."
-    )
-else:
-    try:
-        risk_model = load_delivery_risk_model(str(MODEL_PATH))
+try:
+    risk_model = load_delivery_risk_model()
+except Exception as e:
+    risk_model = None
+    st.warning(f"Delivery risk model could not be loaded: {e}")
 
-        with st.form("delivery_risk_prediction_form"):
+with st.form("delivery_risk_prediction_form"):
             st.markdown("#### Enter order-planning details")
 
             pred_col1, pred_col2 = st.columns(2)
@@ -904,50 +911,45 @@ else:
                 type="primary"
             )
 
-        if submitted:
-            prediction_input = pd.DataFrame([{
-                "Customer Segment": input_customer_segment,
-                "Market": input_market,
-                "Order Region": input_order_region,
-                "Shipping Mode": input_shipping_mode,
-                "Order Item Quantity": input_quantity,
-                "Order Item Product Price": input_product_price,
-                "Days for shipment (scheduled)": input_scheduled_days
-            }])
+if submitted:
+    prediction_input = pd.DataFrame([{
+        "Customer Segment": input_customer_segment,
+        "Market": input_market,
+        "Order Region": input_order_region,
+        "Shipping Mode": input_shipping_mode,
+        "Order Item Quantity": input_quantity,
+        "Order Item Product Price": input_product_price,
+        "Days for shipment (scheduled)": input_scheduled_days
+    }])
 
-            predicted_class = int(risk_model.predict(prediction_input)[0])
-            risk_probability = float(
-                risk_model.predict_proba(prediction_input)[0][1]
-            )
+    predicted_class = int(risk_model.predict(prediction_input)[0])
+    risk_probability = float(
+        risk_model.predict_proba(prediction_input)[0][1]
+    )
 
-            result_col1, result_col2 = st.columns(2)
-            result_col1.metric(
-                "Estimated Delivery-Risk Probability",
-                f"{risk_probability:.1%}"
-            )
+    result_col1, result_col2 = st.columns(2)
+    result_col1.metric(
+        "Estimated Delivery-Risk Probability",
+        f"{risk_probability:.1%}"
+    )
 
-            if predicted_class == 1:
-                result_col2.error("Model prediction: Higher delivery risk")
-            else:
-                result_col2.success("Model prediction: Lower delivery risk")
+    if predicted_class == 1:
+        result_col2.error("Model prediction: Higher delivery risk")
+    else:
+        result_col2.success("Model prediction: Lower delivery risk")
 
-            st.progress(
-                min(max(risk_probability, 0.0), 1.0),
-                text=f"Estimated risk probability: {risk_probability:.1%}"
-            )
+    st.progress(
+        min(max(risk_probability, 0.0), 1.0),
+        text=f"Estimated risk probability: {risk_probability:.1%}"
+    )
 
-            st.caption(
-                "This is a machine-learning estimate, not a guarantee. "
-                "Validate predictions against operational data before making "
-                "shipping or customer-service decisions."
-            )
+    st.caption(
+        "This is a machine-learning estimate, not a guarantee. "
+        "Validate predictions against operational data before making "
+        "shipping or customer-service decisions."
+    )
 
-    except Exception as error:
-        st.error(f"Could not load or run the delivery-risk model: {error}")
-        st.info(
-            "If the model was trained with a different scikit-learn version, "
-            "retrain it using the current project environment."
-        )
+
 
 
 # --------------------------------------------------
